@@ -2,8 +2,12 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>ProBill - Free Invoice & Bill Generator</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Free Online Invoice & Bill Generator App for Shopkeepers. Create professional GST/Non-GST bills, customize units, and calculate discounts instantly on mobile.">
+    <meta name="keywords" content="Free Invoice Generator, Online Bill Maker India, Digital Billing App for Shopkeepers, GST Non-GST Bill Creator, Best Mobile Billing Tool">
+    
     <style>
         :root {
             --primary: #2563eb;
@@ -11,7 +15,7 @@
             --secondary: #64748b;
             --dark: #0f172a;
             --light: #f8fafc;
-            --border: #e2e8f0;
+            --border: #cbd5e1;
         }
         * {
             box-sizing: border-box;
@@ -22,159 +26,260 @@
         body {
             background-color: var(--light);
             color: var(--dark);
-            padding: 20px;
+            padding: 12px;
+            font-size: 16px; /* Prevents auto-zoom on mobile */
         }
         .container {
-            max-width: 800px;
+            max-width: 850px;
             margin: 0 auto;
             background: white;
-            padding: 30px;
+            padding: 20px;
             border-radius: 12px;
             box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
         }
         header {
             text-align: center;
-            margin-bottom: 30px;
-            border-bottom: 2px solid var(--border);
-            padding-bottom: 20px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 15px;
         }
-        h1 { color: var(--primary); margin-bottom: 5px; }
+        header h1 { color: var(--primary); font-size: 2rem; }
+        
+        /* Form Section for Mobile View */
         .grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 20px;
+            gap: 16px;
             margin-bottom: 25px;
         }
         @media (max-width: 600px) {
-            .grid { grid-template-columns: 1fr; }
+            .grid { grid-template-columns: 1fr; gap: 12px; }
         }
         .form-group {
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            gap: 6px;
         }
         label {
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             color: var(--secondary);
         }
-        input, textarea {
-            padding: 10px;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            font-size: 1rem;
+        /* Mobile-Optimized Big Inputs */
+        input, textarea, select {
+            padding: 12px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 16px; /* Fixed text cutting/zoom issue */
+            width: 100%;
+            color: var(--dark);
+            background-color: #white;
+            height: 48px; /* Touch friendly size */
         }
-        input:focus, textarea:focus {
-            outline: 2px solid var(--primary);
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        /* Responsive Table Container */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            margin: 20px 0;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
         }
         table {
             width: 100%;
             border-collapse: collapse;
-            margin: 20px 0;
+            min-width: 650px; /* Forces scroll on mobile instead of squeezing */
         }
         th, td {
-            border: 1px solid var(--border);
-            padding: 12px;
+            border: 1px solid #e2e8f0;
+            padding: 10px;
             text-align: left;
+            vertical-align: middle;
         }
-        th { background-color: var(--light); }
+        th { background-color: #f1f5f9; font-weight: 600; }
+        
+        /* Qty Column layout to adjust unit dropdown */
+        .qty-container {
+            display: flex;
+            gap: 4px;
+        }
+        .qty-container input { width: 65px; text-align: center; }
+        .qty-container select { width: 75px; padding: 6px; }
+
         .btn {
             background-color: var(--primary);
             color: white;
-            padding: 10px 20px;
+            padding: 12px 24px;
             border: none;
-            border-radius: 6px;
+            border-radius: 8px;
             cursor: pointer;
             font-weight: 600;
+            font-size: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             transition: background 0.2s;
         }
         .btn:hover { background-color: var(--primary-dark); }
-        .btn-danger { background-color: #ef4444; }
+        .btn-danger { background-color: #ef4444; padding: 8px 14px; }
         .btn-danger:hover { background-color: #dc2626; }
-        .totals {
-            text-align: right;
-            margin-top: 20px;
-            font-size: 1.2rem;
-            font-weight: bold;
+        
+        /* Totals Block */
+        .totals-box {
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            align-items: flex-end;
+            gap: 10px;
+            margin-top: 25px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            padding-top: 15px;
+            border-top: 2px dashed #e2e8f0;
         }
-        .print-btn-container {
+        .discount-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .discount-row input {
+            width: 80px;
+            height: 38px;
+            padding: 6px;
+            text-align: right;
+        }
+
+        /* Action Buttons Row */
+        .actions-row {
             margin-top: 30px;
-            text-align: center;
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
         }
+
+        /* Output/Print Mode Styles */
+        .print-only-label { display: none; font-weight: normal; font-size: 1rem; }
+        
         @media print {
-            body { background: white; padding: 0; }
-            .container { box-shadow: none; padding: 0; }
-            .no-print { display: none; }
-            input, textarea { border: none; padding: 0; background: transparent; }
+            body { background: white; padding: 0; font-size: 14px; }
+            .container { box-shadow: none; padding: 0; max-width: 100%; }
+            .no-print { display: none !important; }
+            input, select, textarea { display: none !important; }
+            .print-only-label { display: block !important; }
+            th, td { padding: 8px; }
+            .totals-box { border-top: 2px solid #000; }
+        }
+        
+        /* Custom class triggered via JavaScript for hiding empty sections in print/share view */
+        .hide-empty-field {
+            display: none !important;
         }
     </style>
 </head>
 <body>
 
-<div class="container">
+<div class="container" id="invoiceContainer">
     <header>
         <h1>ProBill</h1>
-        <p>Digital Invoice Generator</p>
+        <p class="no-print">Digital Invoice Generator</p>
     </header>
 
-    <!-- Company & Client Details -->
+    <!-- Top Fields -->
     <div class="grid">
-        <div class="form-group">
-            <label>Your Company / Name</label>
-            <input type="text" id="compName" placeholder="e.g. Alok Tech Solutions">
+        <div class="form-group" id="group-compName">
+            <label>Your Company / Shop Name</label>
+            <input type="text" id="compName" placeholder="e.g., Alok Kirana Store" oninput="updatePrintLabel(this)">
+            <div class="print-only-label" id="lbl-compName"></div>
         </div>
-        <div class="form-group">
+        <div class="form-group" id="group-invNum">
             <label>Invoice Number</label>
-            <input type="text" id="invNum" placeholder="e.g. INV-001">
+            <input type="text" id="invNum" placeholder="e.g., INV-1024" oninput="updatePrintLabel(this)">
+            <div class="print-only-label" id="lbl-invNum"></div>
         </div>
-        <div class="form-group">
+        <div class="form-group" id="group-clientName">
             <label>Bill To (Client Name)</label>
-            <input type="text" id="clientName" placeholder="Client Name">
+            <input type="text" id="clientName" placeholder="Customer Name & Details" oninput="updatePrintLabel(this)">
+            <div class="print-only-label" id="lbl-clientName"></div>
         </div>
-        <div class="form-group">
+        <div class="form-group" id="group-invDate">
             <label>Date</label>
-            <input type="date" id="invDate">
+            <input type="date" id="invDate" oninput="updatePrintLabel(this)">
+            <div class="print-only-label" id="lbl-invDate"></div>
         </div>
     </div>
 
     <!-- Items Table -->
     <h3>Items / Services</h3>
-    <table id="itemsTable">
-        <thead>
-            <tr>
-                <th>Description</th>
-                <th style="width: 100px;">Qty</th>
-                <th style="width: 150px;">Price (₹)</th>
-                <th style="width: 150px;">Total (₹)</th>
-                <th style="width: 80px;" class="no-print">Action</th>
-            </tr>
-        </thead>
-        <tbody id="tableBody">
-            <tr>
-                <td><input type="text" placeholder="Item Name" class="item-desc" style="width:100%"></td>
-                <td><input type="number" value="1" class="item-qty" min="1" oninput="calculateTotal()" style="width:100%"></td>
-                <td><input type="number" value="0" class="item-price" min="0" oninput="calculateTotal()" style="width:100%"></td>
-                <td class="item-total">₹0.00</td>
-                <td class="no-print"><button class="btn btn-danger" onclick="deleteRow(this)">X</button></td>
-            </tr>
-        </tbody>
-    </table>
+    <div class="table-responsive">
+        <table id="itemsTable">
+            <thead>
+                <tr>
+                    <th>Description</th>
+                    <th style="width: 160px;">Qty & Unit</th>
+                    <th style="width: 140px;">Price per Unit</th>
+                    <th style="width: 130px;">Total (₹)</th>
+                    <th style="width: 70px;" class="no-print">Action</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                <tr>
+                    <td>
+                        <input type="text" placeholder="e.g., Basmati Rice" class="item-desc" style="height:40px;" oninput="updatePrintLabel(this)">
+                        <div class="print-only-label"></div>
+                    </td>
+                    <td>
+                        <div class="qty-container no-print">
+                            <input type="number" value="1" class="item-qty" min="0" style="height:40px;" oninput="calculateTotal()">
+                            <select class="item-unit" style="height:40px;" onchange="calculateTotal()">
+                                <option value="Pcs">Pcs</option>
+                                <option value="Kg">Kg</option>
+                                <option value="Ltr">Ltr</option>
+                                <option value="Mtr">Mtr</option>
+                                <option value="Box">Box</option>
+                                <option value="Pkt">Pkt</option>
+                                <option value="Dzn">Dzn</option>
+                                <option value="Hrs">Hrs</option>
+                            </select>
+                        </div>
+                        <div class="print-only-label row-qty-lbl">1 Pcs</div>
+                    </td>
+                    <td>
+                        <input type="number" value="0" class="item-price" min="0" style="height:40px;" oninput="calculateTotal()">
+                        <div class="print-only-label row-price-lbl">₹0.00</div>
+                    </td>
+                    <td class="item-total" style="font-weight: 600;">₹0.00</td>
+                    <td class="no-print" style="text-align: center;">
+                        <button class="btn btn-danger" onclick="deleteRow(this)">X</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 
     <button class="btn no-print" onclick="addRow()">+ Add Item</button>
 
-    <!-- Totals -->
-    <div class="totals">
+    <!-- Calculations -->
+    <div class="totals-box">
         <div>Sub Total: <span id="subTotal">₹0.00</span></div>
-        <div style="color: var(--primary); font-size: 1.4rem; margin-top: 5px;">Grand Total: <span id="grandTotal">₹0.00</span></div>
+        <div class="discount-row">
+            <span>Discount (%):</span>
+            <input type="number" id="discountPercent" value="0" min="0" max="100" class="no-print" oninput="calculateTotal()">
+            <span class="print-only-label" id="lbl-discount">0%</span>
+        </div>
+        <div style="color: var(--primary); font-size: 1.3rem; font-weight: bold;">Grand Total: <span id="grandTotal">₹0.00</span></div>
     </div>
 
-    <!-- Print / Download Button -->
-    <div class="print-btn-container no-print">
-        <button class="btn" style="background-color: #10b981; padding: 15px 40px; font-size: 1.1rem;" onclick="window.print()">
-            Print / Save as PDF
+    <!-- Actions Row -->
+    <div class="actions-row no-print">
+        <button class="btn" style="background-color: #10b981;" onclick="triggerPrintView()">
+            Print / Save PDF
+        </button>
+        <button class="btn" style="background-color: #f59e0b;" onclick="shareInvoice()">
+            Share Bill
         </button>
     </div>
 </div>
@@ -182,16 +287,49 @@
 <script>
     // Set default date to today
     document.getElementById('invDate').valueAsDate = new Date();
+    setTimeout(() => { updatePrintLabel(document.getElementById('invDate')); }, 200);
+
+    function updatePrintLabel(inputElement) {
+        if(!inputElement) return;
+        const parent = inputElement.parentElement;
+        const label = parent.querySelector('.print-only-label');
+        if(label) {
+            label.innerText = inputElement.value;
+        }
+    }
 
     function addRow() {
         const tbody = document.getElementById('tableBody');
         const row = document.createElement('tr');
         row.innerHTML = `
-            <td><input type="text" placeholder="Item Name" class="item-desc" style="width:100%"></td>
-            <td><input type="number" value="1" class="item-qty" min="1" oninput="calculateTotal()" style="width:100%"></td>
-            <td><input type="number" value="0" class="item-price" min="0" oninput="calculateTotal()" style="width:100%"></td>
-            <td class="item-total">₹0.00</td>
-            <td class="no-print"><button class="btn btn-danger" onclick="deleteRow(this)">X</button></td>
+            <td>
+                <input type="text" placeholder="e.g., Sugar" class="item-desc" style="height:40px;" oninput="updatePrintLabel(this)">
+                <div class="print-only-label"></div>
+            </td>
+            <td>
+                <div class="qty-container no-print">
+                    <input type="number" value="1" class="item-qty" min="0" style="height:40px;" oninput="calculateTotal()">
+                    <select class="item-unit" style="height:40px;" onchange="calculateTotal()">
+                        <option value="Pcs">Pcs</option>
+                        <option value="Kg">Kg</option>
+                        <option value="Ltr">Ltr</option>
+                        <option value="Mtr">Mtr</option>
+                        <option value="Box">Box</option>
+                        <option value="Pkt">Pkt</option>
+                        <option value="Dzn">Dzn</option>
+                        <option value="Hrs">Hrs</option>
+                    </select>
+                </div>
+                <div class="print-only-label row-qty-lbl">1 Pcs</div>
+            </td>
+            <td>
+                <input type="number" value="0" class="item-price" min="0" style="height:40px;" oninput="calculateTotal()">
+                <div class="print-only-label row-price-lbl">₹0.00</div>
+            </td>
+            <td class="item-total" style="font-weight: 600;">₹0.00</td>
+            <td class="no-print" style="text-align: center;">
+                <button class="btn btn-danger" onclick="deleteRow(this)">X</button>
+            </td>
         `;
         tbody.appendChild(row);
         calculateTotal();
@@ -203,7 +341,7 @@
             row.remove();
             calculateTotal();
         } else {
-            alert("At least one item is required!");
+            alert("Kam se kam ek item hona zaroori hai!");
         }
     }
 
@@ -212,16 +350,85 @@
         let subTotal = 0;
 
         rows.forEach(row => {
-            const qty = parseFloat(row.querySelector('.item-qty').value) || 0;
-            const price = parseFloat(row.querySelector('.item-price').value) || 0;
+            const qtyInput = row.querySelector('.item-qty');
+            const unitSelect = row.querySelector('.item-unit');
+            const priceInput = row.querySelector('.item-price');
+            const descInput = row.querySelector('.item-desc');
+            
+            const qty = parseFloat(qtyInput.value) || 0;
+            const price = parseFloat(priceInput.value) || 0;
+            const unit = unitSelect.value;
             const total = qty * price;
             
             row.querySelector('.item-total').innerText = '₹' + total.toFixed(2);
             subTotal += total;
+            
+            // Sync print labels inside table row
+            const tds = row.querySelectorAll('td');
+            if(tds[0].querySelector('.print-only-label')) tds[0].querySelector('.print-only-label').innerText = descInput.value;
+            if(row.querySelector('.row-qty-lbl')) row.querySelector('.row-qty-lbl').innerText = qty + ' ' + unit;
+            if(row.querySelector('.row-price-lbl')) row.querySelector('.row-price-lbl').innerText = '₹' + price.toFixed(2) + ' Per ' + unit;
         });
 
         document.getElementById('subTotal').innerText = '₹' + subTotal.toFixed(2);
-        document.getElementById('grandTotal').innerText = '₹' + subTotal.toFixed(2);
+        
+        const discountPercent = parseFloat(document.getElementById('discountPercent').value) || 0;
+        document.getElementById('lbl-discount').innerText = discountPercent + '%';
+        
+        const discountAmount = (subTotal * discountPercent) / 100;
+        const grandTotal = subTotal - discountAmount;
+
+        document.getElementById('grandTotal').innerText = '₹' + grandTotal.toFixed(2);
+    }
+
+    // Smart Check to hide empty fields before rendering print view
+    function prepareFinalView() {
+        const checkFields = ['compName', 'invNum', 'clientName'];
+        checkFields.forEach(id => {
+            const inputEl = document.getElementById(id);
+            const groupEl = document.getElementById('group-' + id);
+            if(inputEl && groupEl) {
+                if(inputEl.value.trim() === "") {
+                    groupEl.classList.add('hide-empty-field');
+                } else {
+                    groupEl.classList.remove('hide-empty-field');
+                }
+            }
+        });
+    }
+
+    function triggerPrintView() {
+        prepareFinalView();
+        window.print();
+        // Restore elements back after printing window closes
+        setTimeout(() => {
+            const hiddenGroups = document.querySelectorAll('.hide-empty-field');
+            hiddenGroups.forEach(el => el.classList.remove('hide-empty-field'));
+        }, 1000);
+    }
+
+    function shareInvoice() {
+        prepareFinalView();
+        
+        // Dynamic sharing message using Web Share API
+        const cName = document.getElementById('compName').value || 'Our Shop';
+        const gTotal = document.getElementById('grandTotal').innerText;
+        
+        if (navigator.share) {
+            navigator.share({
+                title: 'Invoice from ' + cName,
+                text: `Hello, here is your bill from ${cName}. Total Amount: ${gTotal}. Please download the invoice PDF via print button.`,
+                url: window.location.href
+            }).catch(err => console.log(err));
+        } else {
+            // Fallback for devices without native sharing
+            alert(`Sharing info:\nShop: ${cName}\nTotal: ${gTotal}\n\nTip: You can take a quick screenshot to share as an image, or use the Print button to save as PDF!`);
+        }
+        
+        setTimeout(() => {
+            const hiddenGroups = document.querySelectorAll('.hide-empty-field');
+            hiddenGroups.forEach(el => el.classList.remove('hide-empty-field'));
+        }, 1000);
     }
 </script>
 
