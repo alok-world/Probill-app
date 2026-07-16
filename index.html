@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ProBill - Free Invoice & Bill Generator</title>
+    <title>Clintbill - Free Invoice & Bill Generator</title>
     <!-- SEO Meta Tags -->
-    <meta name="description" content="Free Online Invoice & Bill Generator App for Shopkeepers. Create professional GST/Non-GST bills, customize units, and calculate discounts instantly on mobile.">
-    <meta name="keywords" content="Free Invoice Generator, Online Bill Maker India, Digital Billing App for Shopkeepers, GST Non-GST Bill Creator, Best Mobile Billing Tool">
+    <meta name="description" content="Free Online Invoice & Bill Generator App for Shopkeepers. Create professional GST/Non-GST bills, customize units, and calculate discounts instantly on mobile with Clintbill.">
+    <meta name="keywords" content="Clintbill, Free Invoice Generator, Online Bill Maker India, Digital Billing App for Shopkeepers, GST Non-GST Bill Creator, Best Mobile Billing Tool">
     
     <style>
         :root {
@@ -27,7 +27,7 @@
             background-color: var(--light);
             color: var(--dark);
             padding: 12px;
-            font-size: 16px; /* Prevents auto-zoom on mobile */
+            font-size: 16px;
         }
         .container {
             max-width: 850px;
@@ -43,9 +43,8 @@
             border-bottom: 2px solid #e2e8f0;
             padding-bottom: 15px;
         }
-        header h1 { color: var(--primary); font-size: 2rem; }
+        header h1 { color: var(--primary); font-size: 2.2rem; font-weight: 800; letter-spacing: -0.5px; }
         
-        /* Form Section for Mobile View */
         .grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -65,23 +64,21 @@
             font-size: 0.95rem;
             color: var(--secondary);
         }
-        /* Mobile-Optimized Big Inputs */
         input, textarea, select {
             padding: 12px;
             border: 2px solid var(--border);
             border-radius: 8px;
-            font-size: 16px; /* Fixed text cutting/zoom issue */
+            font-size: 16px;
             width: 100%;
             color: var(--dark);
-            background-color: #white;
-            height: 48px; /* Touch friendly size */
+            background-color: white;
+            height: 48px;
         }
         input:focus, textarea:focus, select:focus {
             outline: none;
             border-color: var(--primary);
         }
         
-        /* Responsive Table Container */
         .table-responsive {
             width: 100%;
             overflow-x: auto;
@@ -92,7 +89,7 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 650px; /* Forces scroll on mobile instead of squeezing */
+            min-width: 650px;
         }
         th, td {
             border: 1px solid #e2e8f0;
@@ -102,7 +99,6 @@
         }
         th { background-color: #f1f5f9; font-weight: 600; }
         
-        /* Qty Column layout to adjust unit dropdown */
         .qty-container {
             display: flex;
             gap: 4px;
@@ -128,7 +124,6 @@
         .btn-danger { background-color: #ef4444; padding: 8px 14px; }
         .btn-danger:hover { background-color: #dc2626; }
         
-        /* Totals Block */
         .totals-box {
             display: flex;
             flex-direction: column;
@@ -152,7 +147,6 @@
             text-align: right;
         }
 
-        /* Action Buttons Row */
         .actions-row {
             margin-top: 30px;
             display: flex;
@@ -161,9 +155,19 @@
             flex-wrap: wrap;
         }
 
-        /* Output/Print Mode Styles */
         .print-only-label { display: none; font-weight: normal; font-size: 1rem; }
         
+        .shared-banner {
+            background-color: #fef3c7;
+            border: 1px solid #f59e0b;
+            color: #b45309;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 600;
+        }
+
         @media print {
             body { background: white; padding: 0; font-size: 14px; }
             .container { box-shadow: none; padding: 0; max-width: 100%; }
@@ -174,7 +178,6 @@
             .totals-box { border-top: 2px solid #000; }
         }
         
-        /* Custom class triggered via JavaScript for hiding empty sections in print/share view */
         .hide-empty-field {
             display: none !important;
         }
@@ -183,9 +186,14 @@
 <body>
 
 <div class="container" id="invoiceContainer">
+    <!-- Shared mode banner -->
+    <div id="sharedBanner" class="shared-banner no-print" style="display: none;">
+        ℹ️ This digital invoice has been shared with you via Clintbill. You can print or save it as PDF below!
+    </div>
+
     <header>
-        <h1>ProBill</h1>
-        <p class="no-print">Digital Invoice Generator</p>
+        <h1>Clintbill</h1>
+        <p class="no-print" id="appSubTitle">Digital Invoice Generator</p>
     </header>
 
     <!-- Top Fields -->
@@ -222,7 +230,7 @@
                     <th style="width: 160px;">Qty & Unit</th>
                     <th style="width: 140px;">Price per Unit</th>
                     <th style="width: 130px;">Total (₹)</th>
-                    <th style="width: 70px;" class="no-print">Action</th>
+                    <th style="width: 70px;" class="no-print" id="actionHeader">Action</th>
                 </tr>
             </thead>
             <tbody id="tableBody">
@@ -252,7 +260,7 @@
                         <div class="print-only-label row-price-lbl">₹0.00</div>
                     </td>
                     <td class="item-total" style="font-weight: 600;">₹0.00</td>
-                    <td class="no-print" style="text-align: center;">
+                    <td class="no-print action-cell" style="text-align: center;">
                         <button class="btn btn-danger" onclick="deleteRow(this)">X</button>
                     </td>
                 </tr>
@@ -260,7 +268,7 @@
         </table>
     </div>
 
-    <button class="btn no-print" onclick="addRow()">+ Add Item</button>
+    <button class="btn no-print" id="addItemBtn" onclick="addRow()">+ Add Item</button>
 
     <!-- Calculations -->
     <div class="totals-box">
@@ -278,16 +286,21 @@
         <button class="btn" style="background-color: #10b981;" onclick="triggerPrintView()">
             Print / Save PDF
         </button>
-        <button class="btn" style="background-color: #f59e0b;" onclick="shareInvoice()">
+        <button class="btn" style="background-color: #f59e0b;" id="shareBtn" onclick="shareInvoice()">
             Share Bill
+        </button>
+        <button class="btn" style="background-color: #64748b; display: none;" id="createOwnBtn" onclick="window.location.search=''">
+            Create Your Own Bill
         </button>
     </div>
 </div>
 
 <script>
-    // Set default date to today
     document.getElementById('invDate').valueAsDate = new Date();
-    setTimeout(() => { updatePrintLabel(document.getElementById('invDate')); }, 200);
+    setTimeout(() => { 
+        updatePrintLabel(document.getElementById('invDate')); 
+        checkSharedData();
+    }, 200);
 
     function updatePrintLabel(inputElement) {
         if(!inputElement) return;
@@ -327,9 +340,7 @@
                 <div class="print-only-label row-price-lbl">₹0.00</div>
             </td>
             <td class="item-total" style="font-weight: 600;">₹0.00</td>
-            <td class="no-print" style="text-align: center;">
-                <button class="btn btn-danger" onclick="deleteRow(this)">X</button>
-            </td>
+            <td class="no-print action-cell" style="text-align: center; display: none;"></td>
         `;
         tbody.appendChild(row);
         calculateTotal();
@@ -363,7 +374,6 @@
             row.querySelector('.item-total').innerText = '₹' + total.toFixed(2);
             subTotal += total;
             
-            // Sync print labels inside table row
             const tds = row.querySelectorAll('td');
             if(tds[0].querySelector('.print-only-label')) tds[0].querySelector('.print-only-label').innerText = descInput.value;
             if(row.querySelector('.row-qty-lbl')) row.querySelector('.row-qty-lbl').innerText = qty + ' ' + unit;
@@ -381,7 +391,6 @@
         document.getElementById('grandTotal').innerText = '₹' + grandTotal.toFixed(2);
     }
 
-    // Smart Check to hide empty fields before rendering print view
     function prepareFinalView() {
         const checkFields = ['compName', 'invNum', 'clientName'];
         checkFields.forEach(id => {
@@ -400,7 +409,6 @@
     function triggerPrintView() {
         prepareFinalView();
         window.print();
-        // Restore elements back after printing window closes
         setTimeout(() => {
             const hiddenGroups = document.querySelectorAll('.hide-empty-field');
             hiddenGroups.forEach(el => el.classList.remove('hide-empty-field'));
@@ -410,25 +418,122 @@
     function shareInvoice() {
         prepareFinalView();
         
-        // Dynamic sharing message using Web Share API
-        const cName = document.getElementById('compName').value || 'Our Shop';
-        const gTotal = document.getElementById('grandTotal').innerText;
+        const invoiceData = {
+            compName: document.getElementById('compName').value,
+            invNum: document.getElementById('invNum').value,
+            clientName: document.getElementById('clientName').value,
+            invDate: document.getElementById('invDate').value,
+            discount: document.getElementById('discountPercent').value,
+            items: []
+        };
+
+        const rows = document.querySelectorAll('#tableBody tr');
+        rows.forEach(row => {
+            invoiceData.items.push({
+                desc: row.querySelector('.item-desc').value,
+                qty: row.querySelector('.item-qty').value,
+                unit: row.querySelector('.item-unit').value,
+                price: row.querySelector('.item-price').value
+            });
+        });
+
+        const jsonString = JSON.stringify(invoiceData);
+        const encodedData = btoa(unescape(encodeURIComponent(jsonString)));
         
+        const shareUrl = window.location.origin + window.location.pathname + '?bill=' + encodedData;
+        const cName = invoiceData.compName || 'Our Shop';
+        const gTotal = document.getElementById('grandTotal').innerText;
+
         if (navigator.share) {
             navigator.share({
                 title: 'Invoice from ' + cName,
-                text: `Hello, here is your bill from ${cName}. Total Amount: ${gTotal}. Please download the invoice PDF via print button.`,
-                url: window.location.href
+                text: `Hello! Here is your digital bill from ${cName} (generated via Clintbill). Total Amount: ${gTotal}. Click this link to View & Print your bill:`,
+                url: shareUrl
             }).catch(err => console.log(err));
         } else {
-            // Fallback for devices without native sharing
-            alert(`Sharing info:\nShop: ${cName}\nTotal: ${gTotal}\n\nTip: You can take a quick screenshot to share as an image, or use the Print button to save as PDF!`);
+            navigator.clipboard.writeText(shareUrl).then(() => {
+                alert(`Bill Link Copied!\n\nLink: ${shareUrl}\n\nSend this on WhatsApp!`);
+            });
         }
-        
+
         setTimeout(() => {
             const hiddenGroups = document.querySelectorAll('.hide-empty-field');
             hiddenGroups.forEach(el => el.classList.remove('hide-empty-field'));
         }, 1000);
+    }
+
+    function checkSharedData() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const billParam = urlParams.get('bill');
+        
+        if (billParam) {
+            try {
+                const decodedJson = decodeURIComponent(escape(atob(billParam)));
+                const data = JSON.parse(decodedJson);
+
+                document.getElementById('sharedBanner').style.display = 'block';
+                document.getElementById('appSubTitle').style.display = 'none';
+                document.getElementById('addItemBtn').style.display = 'none';
+                document.getElementById('shareBtn').style.display = 'none';
+                document.getElementById('createOwnBtn').style.display = 'inline-flex';
+                document.getElementById('actionHeader').style.display = 'none';
+
+                document.getElementById('compName').value = data.compName;
+                document.getElementById('invNum').value = data.invNum;
+                document.getElementById('clientName').value = data.clientName;
+                document.getElementById('invDate').value = data.invDate;
+                document.getElementById('discountPercent').value = data.discount;
+
+                updatePrintLabel(document.getElementById('compName'));
+                updatePrintLabel(document.getElementById('invNum'));
+                updatePrintLabel(document.getElementById('clientName'));
+                updatePrintLabel(document.getElementById('invDate'));
+
+                const tbody = document.getElementById('tableBody');
+                tbody.innerHTML = '';
+
+                data.items.forEach(item => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>
+                            <input type="text" value="${item.desc}" class="item-desc" style="height:40px;" oninput="updatePrintLabel(this)">
+                            <div class="print-only-label">${item.desc}</div>
+                        </td>
+                        <td>
+                            <div class="qty-container no-print">
+                                <input type="number" value="${item.qty}" class="item-qty" min="0" style="height:40px;" oninput="calculateTotal()">
+                                <select class="item-unit" style="height:40px;" onchange="calculateTotal()">
+                                    <option value="${item.unit}">${item.unit}</option>
+                                </select>
+                            </div>
+                            <div class="print-only-label row-qty-lbl">${item.qty} ${item.unit}</div>
+                        </td>
+                        <td>
+                            <input type="number" value="${item.price}" class="item-price" min="0" style="height:40px;" oninput="calculateTotal()">
+                            <div class="print-only-label row-price-lbl">₹${parseFloat(item.price).toFixed(2)} Per ${item.unit}</div>
+                        </td>
+                        <td class="item-total" style="font-weight: 600;">₹0.00</td>
+                        <td class="no-print action-cell" style="text-align: center; display: none;"></td>
+                    `;
+                    tbody.appendChild(row);
+                });
+
+                calculateTotal();
+                prepareFinalView();
+
+                const allInputs = document.querySelectorAll('input, select');
+                allInputs.forEach(input => {
+                    if (input.id !== 'discountPercent') {
+                        input.disabled = true;
+                        input.style.border = 'none';
+                        input.style.background = 'transparent';
+                    }
+                });
+
+            } catch (e) {
+                console.error("Error decoding shared bill data", e);
+            }
+        }
     }
 </script>
 
