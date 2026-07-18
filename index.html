@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Clientbill — Free Invoice & Bill Generator</title>
     
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="Clientbill is a premium, free online invoice and bill generator for freelancers, shopkeepers, and small businesses. Create GST and Non-GST bills, and share them securely via WhatsApp instantly.">
+    <!-- SEO Tags -->
+    <meta name="description" content="Clientbill is a professional, modern, and free digital invoice and bill generator for shopkeepers, freelancers, and small businesses. Create GST/non-GST bills and instantly share compact links via WhatsApp.">
     <meta name="keywords" content="Clientbill, Free Invoice Generator, Online Bill Maker India, Digital Billing App for Shopkeepers, GST Non-GST Bill Creator, Best Mobile Billing Tool">
     <meta name="author" content="Clientbill">
 
@@ -19,8 +19,8 @@
                 extend: {
                     colors: {
                         primary: {
-                            50: '#f5f7ff',
-                            100: '#ebf0ff',
+                            50: '#f4f6ff',
+                            100: '#e9ecff',
                             500: '#4f46e5',
                             600: '#4338ca',
                             700: '#3730a3',
@@ -37,7 +37,7 @@
     <!-- Google Fonts (Inter) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -48,12 +48,28 @@
             -webkit-tap-highlight-color: transparent;
         }
         
-        /* Strict Mobile Zoom Fix: ensures inputs never trigger forced safari/chrome zoom */
+        /* Force minimum 16px size to fully suppress automatic browser viewport zooming on iOS/Safari & Android */
         input, select, textarea {
             font-size: 16px !important;
         }
 
-        /* Print formatting */
+        /* Standard custom scrollbar for dashboard */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Native print layouts targeting A4 page layouts cleanly */
         @media print {
             body {
                 background: white !important;
@@ -70,7 +86,7 @@
                 margin: 0 !important;
                 padding: 0 !important;
             }
-            /* Force background colors to print correctly */
+            /* Force render modern background attributes */
             * {
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
@@ -80,46 +96,52 @@
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
 
-    <!-- Top Shared Alert Banner (Hidden by default, shown dynamically) -->
-    <div id="shared-banner" class="no-print hidden bg-emerald-600 text-white py-3 px-4 shadow-md">
+    <!-- Client Share Alert Banner (Only shown if landing from shared URL parameters) -->
+    <div id="shared-banner" class="no-print hidden bg-indigo-600 text-white py-3.5 px-4 shadow-md sticky top-0 z-50">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-            <p class="text-sm font-semibold flex items-center gap-2">
-                <i data-lucide="info" class="w-5 h-5 text-emerald-100 flex-shrink-0"></i>
-                This digital invoice has been shared with you via Clientbill.
+            <p class="text-sm font-semibold flex items-center justify-center gap-2">
+                <i data-lucide="info" class="w-5 h-5 text-indigo-100 flex-shrink-0 animate-bounce"></i>
+                <span>ℹ️ This digital invoice has been shared with you via Clientbill.</span>
             </p>
-            <div class="flex items-center gap-3">
-                <button onclick="exitSharedMode()" class="bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">
-                    Create New Bill
-                </button>
-            </div>
+            <button onclick="exitSharedMode()" class="bg-white/20 hover:bg-white/30 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">
+                Create My Own Bill
+            </button>
         </div>
     </div>
 
-    <!-- Sticky Navigation Bar -->
+    <!-- Sticky Navigation Header -->
     <header class="no-print bg-white border-b border-slate-200 sticky top-0 z-40">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <div class="flex items-center space-x-3">
                 <div class="bg-primary-600 text-white p-2 rounded-xl shadow-md">
-                    <i data-lucide="receipt" class="w-6 h-6"></i>
+                    <i data-lucide="receipt" class="w-5 h-5"></i>
                 </div>
                 <div>
-                    <h1 class="text-lg font-extrabold tracking-tight text-slate-900">
-                        Clientbill
-                    </h1>
-                    <p class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">Free Invoice & Bill Generator</p>
+                    <h1 class="text-base font-black tracking-tight text-slate-900 sm:text-lg">Clientbill</h1>
+                    <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Free Invoice Maker</p>
                 </div>
             </div>
             
-            <div class="flex items-center space-x-2 sm:space-x-3">
-                <button onclick="resetToSample()" class="text-xs font-semibold text-slate-500 hover:text-slate-800 transition px-3 py-2 rounded-lg hover:bg-slate-100 flex items-center gap-1">
-                    <i data-lucide="refresh-cw" class="w-4 h-4"></i>
-                    <span class="hidden sm:inline">Reset</span>
+            <div class="flex items-center space-x-2">
+                <!-- Smart Quick Reset (Preserves Merchant Info) -->
+                <button onclick="quickResetNewBill()" id="btn-quick-reset" class="text-xs font-bold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 transition px-3 py-2.5 rounded-xl flex items-center gap-1.5" title="Start a fresh bill keeping your store details">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span>New Bill</span>
                 </button>
-                <button id="header-share-btn" onclick="shareInvoice()" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
+                
+                <!-- Complete Clear Workspace Button -->
+                <button onclick="clearAllData()" id="btn-clear" class="text-xs font-semibold text-slate-400 hover:text-rose-600 transition p-2.5 rounded-xl hover:bg-slate-50" title="Wipe entire workspace">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+
+                <!-- Share Bill -->
+                <button id="btn-share" onclick="shareInvoice()" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs sm:text-sm font-extrabold px-3.5 py-2.5 rounded-xl transition flex items-center gap-1.5">
                     <i data-lucide="share-2" class="w-4 h-4"></i>
-                    <span>Share Bill</span>
+                    <span id="share-btn-text">Share Bill</span>
                 </button>
-                <button onclick="triggerPrint()" class="bg-primary-600 hover:bg-primary-700 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl shadow-lg shadow-primary-600/10 transition flex items-center gap-1.5">
+
+                <!-- Print Action -->
+                <button onclick="triggerPrint()" class="bg-primary-600 hover:bg-primary-700 text-white text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl shadow-lg shadow-primary-600/10 transition flex items-center gap-1.5">
                     <i data-lucide="printer" class="w-4 h-4"></i>
                     <span>Print / PDF</span>
                 </button>
@@ -127,20 +149,20 @@
         </div>
     </header>
 
-    <!-- Main Workspace Container -->
+    <!-- Main Workspace Column Container -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 w-full">
         
-        <!-- LEFT COLUMN: EDITOR PANEL (Hidden in Read-Only Mode) -->
+        <!-- EDITING COLUMN (Hidden in Shared View Mode) -->
         <section id="editor-column" class="lg:col-span-5 flex flex-col space-y-6 no-print">
             
-            <!-- Quick Configuration Info -->
+            <!-- Currency Preferences -->
             <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
                 <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
-                    <i data-lucide="settings" class="w-4 h-4"></i> Fast Configuration
+                    <i data-lucide="settings" class="w-4 h-4"></i> Preferences
                 </h3>
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 mb-1">Currency Format</label>
-                    <select onchange="updateStateField('currencySymbol', this.value)" id="editor-currency" class="w-full h-12 bg-slate-50 border border-slate-200 rounded-xl px-3 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition">
+                    <select onchange="updateGlobalField('currencySymbol', this.value)" id="editor-currency" class="w-full h-12 bg-slate-50 border border-slate-200 rounded-xl px-3 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition">
                         <option value="₹">INR (₹)</option>
                         <option value="$">USD ($)</option>
                         <option value="€">EUR (€)</option>
@@ -149,46 +171,46 @@
                 </div>
             </div>
 
-            <!-- Merchant / Shop Owner Details -->
+            <!-- Shop / Merchant Profile Details -->
             <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                     <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
                         <i data-lucide="store" class="text-primary-500 w-5 h-5"></i>
-                        Shop / Merchant Details
+                        Store Details
                     </h3>
                     <span class="text-[10px] text-slate-400 bg-slate-100 px-2 py-0.5 rounded font-mono uppercase">From</span>
                 </div>
                 
                 <div class="space-y-3">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-500 mb-1">Shop/Business Name</label>
-                        <input type="text" oninput="updateStateField('shopName', this.value)" id="editor-shop-name" placeholder="e.g. Sharma General Store" class="w-full h-12 text-base border border-slate-200 rounded-xl px-3.5 bg-slate-50 hover:bg-slate-100/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition">
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">Company / Shop Name</label>
+                        <input type="text" oninput="updateGlobalField('shopName', this.value)" id="editor-shop-name" placeholder="Enter Company/Shop Name (e.g., Alok Kirana Store)" class="w-full h-12 text-base border border-slate-200 rounded-xl px-3.5 bg-slate-50 hover:bg-slate-100/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition">
                     </div>
                     
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-500 mb-1">Mobile / Phone No.</label>
-                            <input type="text" oninput="updateStateField('shopPhone', this.value)" id="editor-shop-phone" placeholder="e.g. +91 9876543210" class="w-full h-12 text-base border border-slate-200 rounded-xl px-3.5 bg-slate-50 hover:bg-slate-100/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition">
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">Phone Number</label>
+                            <input type="text" oninput="updateGlobalField('shopPhone', this.value)" id="editor-shop-phone" placeholder="e.g. +91 9876543210" class="w-full h-12 text-base border border-slate-200 rounded-xl px-3.5 bg-slate-50 hover:bg-slate-100/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-500 mb-1">Email (Optional)</label>
-                            <input type="email" oninput="updateStateField('shopEmail', this.value)" id="editor-shop-email" placeholder="e.g. contact@sharma.com" class="w-full h-12 text-base border border-slate-200 rounded-xl px-3.5 bg-slate-50 hover:bg-slate-100/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition">
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">Email Address</label>
+                            <input type="email" oninput="updateGlobalField('shopEmail', this.value)" id="editor-shop-email" placeholder="e.g. shop@email.com" class="w-full h-12 text-base border border-slate-200 rounded-xl px-3.5 bg-slate-50 hover:bg-slate-100/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition">
                         </div>
                     </div>
 
                     <div>
                         <label class="block text-xs font-semibold text-slate-500 mb-1">Store Address</label>
-                        <textarea oninput="updateStateField('shopAddress', this.value)" id="editor-shop-address" rows="2" placeholder="Street, Locality, City, State" class="w-full text-base border border-slate-200 rounded-xl p-3.5 bg-slate-50 hover:bg-slate-100/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition resize-none"></textarea>
+                        <textarea oninput="updateGlobalField('shopAddress', this.value)" id="editor-shop-address" rows="2" placeholder="Store street address, City, State, ZIP" class="w-full text-base border border-slate-200 rounded-xl p-3.5 bg-slate-50 hover:bg-slate-100/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition resize-none"></textarea>
                     </div>
                 </div>
             </div>
 
-            <!-- Client / Customer Details -->
+            <!-- Client Customer Info Card -->
             <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                     <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
                         <i data-lucide="user-check" class="text-primary-500 w-5 h-5"></i>
-                        Client / Customer Details
+                        Client / Customer Info
                     </h3>
                     <span class="text-[10px] text-slate-400 bg-slate-100 px-2 py-0.5 rounded font-mono uppercase">To</span>
                 </div>
@@ -196,175 +218,176 @@
                 <div class="space-y-3">
                     <div>
                         <label class="block text-xs font-semibold text-slate-500 mb-1">Client Name</label>
-                        <input type="text" oninput="updateStateField('clientName', this.value)" id="editor-client-name" placeholder="e.g. Ramesh Kumar" class="w-full h-12 text-base border border-slate-200 rounded-xl px-3.5 bg-slate-50 hover:bg-slate-100/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition">
+                        <input type="text" oninput="updateGlobalField('clientName', this.value)" id="editor-client-name" placeholder="Enter Customer Name" class="w-full h-12 text-base border border-slate-200 rounded-xl px-3.5 bg-slate-50 hover:bg-slate-100/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition">
                     </div>
                     
                     <div>
-                        <label class="block text-xs font-semibold text-slate-500 mb-1">Client Phone No.</label>
-                        <input type="text" oninput="updateStateField('clientPhone', this.value)" id="editor-client-phone" placeholder="e.g. +91 9988776655" class="w-full h-12 text-base border border-slate-200 rounded-xl px-3.5 bg-slate-50 hover:bg-slate-100/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition">
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">Client Phone Number</label>
+                        <input type="text" oninput="updateGlobalField('clientPhone', this.value)" id="editor-client-phone" placeholder="Customer Mobile (e.g., +91 9988776655)" class="w-full h-12 text-base border border-slate-200 rounded-xl px-3.5 bg-slate-50 hover:bg-slate-100/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-slate-500 mb-1">Billing Address (Optional)</label>
-                        <textarea oninput="updateStateField('clientAddress', this.value)" id="editor-client-address" rows="2" placeholder="Client street address..." class="w-full text-base border border-slate-200 rounded-xl p-3.5 bg-slate-50 hover:bg-slate-100/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition resize-none"></textarea>
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">Billing Address</label>
+                        <textarea oninput="updateGlobalField('clientAddress', this.value)" id="editor-client-address" rows="2" placeholder="Customer street address, City, ZIP" class="w-full text-base border border-slate-200 rounded-xl p-3.5 bg-slate-50 hover:bg-slate-100/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition resize-none"></textarea>
                     </div>
                 </div>
             </div>
 
-            <!-- Invoice Details -->
+            <!-- Invoice Metadata Details Card -->
             <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                     <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
                         <i data-lucide="file-text" class="text-primary-500 w-5 h-5"></i>
-                        Bill Meta Details
+                        Invoice / Bill Details
                     </h3>
-                    <span class="text-[10px] text-slate-400 bg-slate-100 px-2 py-0.5 rounded font-mono uppercase">Info</span>
+                    <span class="text-[10px] text-slate-400 bg-slate-100 px-2 py-0.5 rounded font-mono uppercase">Meta</span>
                 </div>
                 
                 <div class="grid grid-cols-2 gap-3.5">
                     <div class="col-span-2">
-                        <label class="block text-xs font-semibold text-slate-500 mb-1">Bill / Invoice Number</label>
-                        <input type="text" oninput="updateStateField('invoiceNum', this.value)" id="editor-invoice-num" placeholder="e.g. CB-2026-101" class="w-full h-12 text-base border border-slate-200 rounded-xl px-3.5 bg-slate-50 hover:bg-slate-100/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition">
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">Invoice / Bill Number</label>
+                        <input type="text" oninput="updateGlobalField('invoiceNum', this.value)" id="editor-invoice-num" placeholder="Enter Invoice Number (e.g., CB-2026-101)" class="w-full h-12 text-base border border-slate-200 rounded-xl px-3.5 bg-slate-50 hover:bg-slate-100/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-500 mb-1">Issue Date</label>
-                        <input type="date" oninput="updateStateField('date', this.value)" id="editor-invoice-date" class="w-full h-12 text-base border border-slate-200 rounded-xl px-3.5 bg-slate-50 hover:bg-slate-100/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition">
+                        <input type="date" oninput="updateGlobalField('date', this.value)" id="editor-invoice-date" class="w-full h-12 text-base border border-slate-200 rounded-xl px-3.5 bg-slate-50 hover:bg-slate-100/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-500 mb-1">Due Date (Optional)</label>
-                        <input type="date" oninput="updateStateField('dueDate', this.value)" id="editor-invoice-duedate" class="w-full h-12 text-base border border-slate-200 rounded-xl px-3.5 bg-slate-50 hover:bg-slate-100/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition">
+                        <input type="date" oninput="updateGlobalField('dueDate', this.value)" id="editor-invoice-duedate" class="w-full h-12 text-base border border-slate-200 rounded-xl px-3.5 bg-slate-50 hover:bg-slate-100/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition">
                     </div>
                 </div>
             </div>
 
-            <!-- Dynamic Line Items Creator -->
+            <!-- Dynamic Mobile-friendly Line Items Editor Cards -->
             <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                     <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
-                        <i data-lucide="package" class="text-primary-500 w-5 h-5"></i>
+                        <i data-lucide="shopping-bag" class="text-primary-500 w-5 h-5"></i>
                         Billing Items
                     </h3>
-                    <span class="text-[10px] text-slate-400 bg-slate-100 px-2 py-0.5 rounded font-mono uppercase">List</span>
+                    <span class="text-[10px] text-slate-400 bg-slate-100 px-2 py-0.5 rounded font-mono uppercase">Items</span>
                 </div>
                 
                 <div id="editor-items-container" class="space-y-4">
-                    <!-- Dynamic Rows Rendered Here -->
+                    <!-- Dynamic JavaScript line rows populated here -->
                 </div>
 
-                <button onclick="addLineItem()" class="w-full h-12 border-2 border-dashed border-slate-300 hover:border-primary-500 text-slate-600 hover:text-primary-600 text-sm font-bold rounded-xl hover:bg-primary-50/50 transition flex items-center justify-center gap-2">
-                    <i data-lucide="plus" class="w-4 h-4"></i>
+                <button onclick="addNewLineItem()" class="w-full h-12 border-2 border-dashed border-slate-300 hover:border-primary-500 text-slate-600 hover:text-primary-600 text-sm font-bold rounded-xl hover:bg-primary-50/50 transition flex items-center justify-center gap-2">
+                    <i data-lucide="plus" class="w-4.5 h-4.5"></i>
                     Add Product / Service
                 </button>
             </div>
 
-            <!-- Discounts & Additional Information -->
+            <!-- Optional Modifiers & Banking Details Card -->
             <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                     <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
                         <i data-lucide="percent" class="text-primary-500 w-5 h-5"></i>
-                        Adjustments & Notes
+                        Adjustments & Bank Info
                     </h3>
-                    <span class="text-[10px] text-slate-400 bg-slate-100 px-2 py-0.5 rounded font-mono uppercase">Final</span>
+                    <span class="text-[10px] text-slate-400 bg-slate-100 px-2 py-0.5 rounded font-mono uppercase">Notes</span>
                 </div>
                 
                 <div class="space-y-3">
                     <div>
                         <label class="block text-xs font-semibold text-slate-500 mb-1">Discount (%)</label>
-                        <input type="number" step="any" min="0" max="100" oninput="updateStateField('discount', this.value)" id="editor-discount" placeholder="0.00" class="w-full h-12 text-base border border-slate-200 rounded-xl px-3.5 bg-slate-50 hover:bg-slate-100/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition">
+                        <input type="number" step="any" min="0" max="100" oninput="updateGlobalField('discount', this.value)" id="editor-discount" placeholder="Discount percentage (e.g., 5)" class="w-full h-12 text-base border border-slate-200 rounded-xl px-3.5 bg-slate-50 hover:bg-slate-100/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-slate-500 mb-1">UPI / Banking Info (Optional)</label>
-                        <input type="text" oninput="updateStateField('paymentInfo', this.value)" id="editor-payment" placeholder="e.g. UPI ID: sharmastore@okaxis" class="w-full h-12 text-base border border-slate-200 rounded-xl px-3.5 bg-slate-50 hover:bg-slate-100/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition">
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">UPI ID / Bank Details</label>
+                        <input type="text" oninput="updateGlobalField('paymentInfo', this.value)" id="editor-payment" placeholder="e.g. UPI ID: shop@upi, Bank details..." class="w-full h-12 text-base border border-slate-200 rounded-xl px-3.5 bg-slate-50 hover:bg-slate-100/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-slate-500 mb-1">Terms / Personal Notes</label>
-                        <textarea oninput="updateStateField('notes', this.value)" id="editor-notes" rows="2" placeholder="e.g. Thanks for shopping with us! Standard terms apply." class="w-full text-base border border-slate-200 rounded-xl p-3.5 bg-slate-50 hover:bg-slate-100/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition resize-none"></textarea>
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">Terms / Notes</label>
+                        <textarea oninput="updateGlobalField('notes', this.value)" id="editor-notes" rows="2" placeholder="e.g. Thank you for your business." class="w-full text-base border border-slate-200 rounded-xl p-3.5 bg-slate-50 hover:bg-slate-100/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition resize-none"></textarea>
                     </div>
                 </div>
             </div>
 
         </section>
 
-        <!-- RIGHT COLUMN: LIVE PREVIEW CANVAS (Can expand to col-span-12 in shared mode) -->
+        <!-- LIVE CANVAS PREVIEW SHEET COLUMN -->
         <section id="preview-column" class="lg:col-span-7 flex flex-col items-center">
             
             <div class="w-full max-w-3xl flex flex-col items-center space-y-4">
                 
-                <!-- Helper Top Bar -->
+                <!-- Live Feedback Badge -->
                 <div class="no-print w-full flex items-center justify-between text-xs font-bold text-slate-500 bg-slate-100 px-4 py-2.5 rounded-xl border border-slate-200">
-                    <span class="flex items-center gap-1.5 text-slate-600">
-                        <span class="w-2 h-2 rounded-full bg-indigo-500 animate-ping"></span>
-                        Invoice Preview Screen
+                    <span class="flex items-center gap-1.5 text-slate-600 font-bold">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        Live Preview (Autosaved)
                     </span>
-                    <span>Clean Layout Output</span>
+                    <span>A4 Printable Document Layout</span>
                 </div>
 
-                <!-- Complete Print Canvas Paper Block -->
-                <div class="print-canvas w-full bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200/80 p-8 sm:p-12 relative" id="invoice-sheet">
+                <!-- Printable Sheet -->
+                <div class="print-canvas w-full bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200/85 p-8 sm:p-12 relative animate-fade-in" id="invoice-sheet">
                     
-                    <!-- Decorative Premium Corner Markings -->
-                    <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-primary-500 to-indigo-600"></div>
+                    <!-- Decorative Top Ribbon -->
+                    <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-primary-600 to-indigo-600"></div>
 
                     <div class="flex flex-col justify-between h-full space-y-8">
                         
-                        <!-- Top Header Section (Sender info & Invoice Details) -->
+                        <!-- Top Header Blocks -->
                         <div class="space-y-6">
                             <div class="flex flex-col md:flex-row justify-between items-start gap-4 border-b border-slate-100 pb-6">
-                                <!-- Merchant Header info -->
+                                
+                                <!-- Shop Details -->
                                 <div id="preview-shop-block" class="space-y-1.5 max-w-md">
-                                    <h2 id="preview-shop-name" class="text-2xl font-black text-slate-900 tracking-tight leading-tight">Sharma General Store</h2>
+                                    <h2 id="preview-shop-name" class="text-2xl font-black text-slate-900 tracking-tight leading-tight whitespace-pre-wrap"></h2>
                                     <div class="text-xs text-slate-500 space-y-1 font-medium">
                                         <p id="preview-shop-phone-row" class="flex items-center gap-1.5">
                                             <i data-lucide="phone" class="w-3.5 h-3.5 text-slate-400"></i>
-                                            <span id="preview-shop-phone">+91 9876543210</span>
+                                            <span id="preview-shop-phone"></span>
                                         </p>
                                         <p id="preview-shop-email-row" class="flex items-center gap-1.5">
                                             <i data-lucide="mail" class="w-3.5 h-3.5 text-slate-400"></i>
-                                            <span id="preview-shop-email">contact@sharma.com</span>
+                                            <span id="preview-shop-email"></span>
                                         </p>
                                         <p id="preview-shop-address-row" class="flex items-start gap-1.5 leading-normal">
                                             <i data-lucide="map-pin" class="w-3.5 h-3.5 text-slate-400 mt-0.5"></i>
-                                            <span id="preview-shop-address" class="whitespace-pre-line">Main Market, Patna, Bihar</span>
+                                            <span id="preview-shop-address" class="whitespace-pre-line"></span>
                                         </p>
                                     </div>
                                 </div>
 
-                                <!-- Invoice Meta -->
+                                <!-- Invoice Meta Information Details -->
                                 <div class="text-left md:text-right space-y-2">
                                     <span class="text-[10px] font-black uppercase tracking-widest text-primary-600 bg-primary-50 px-2.5 py-1 rounded">Tax Invoice / Bill</span>
                                     
                                     <div id="preview-invoice-num-row" class="text-2xl font-black text-slate-800 tracking-tight">
-                                        #<span id="preview-invoice-num">CB-2026-101</span>
+                                        #<span id="preview-invoice-num"></span>
                                     </div>
                                     
                                     <div class="text-xs space-y-1 font-medium">
-                                        <p id="preview-date-row" class="text-slate-500">Date Issued: <span id="preview-date" class="text-slate-800 font-bold">18 Jul 2026</span></p>
-                                        <p id="preview-duedate-row" class="text-slate-500">Payment Due: <span id="preview-duedate" class="text-slate-800 font-bold">25 Jul 2026</span></p>
+                                        <p id="preview-date-row" class="text-slate-500">Date Issued: <span id="preview-date" class="text-slate-800 font-bold"></span></p>
+                                        <p id="preview-duedate-row" class="text-slate-500">Payment Due: <span id="preview-duedate" class="text-slate-800 font-bold"></span></p>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- Customer Bill-To Details -->
+                            <!-- Customer Information Block -->
                             <div id="preview-client-block" class="bg-slate-50/50 border border-slate-100 rounded-xl p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
                                     <span class="text-[9px] font-extrabold uppercase tracking-wider text-slate-400 block mb-1">Billed To</span>
-                                    <h4 id="preview-client-name" class="text-base font-extrabold text-slate-800">Ramesh Kumar</h4>
+                                    <h4 id="preview-client-name" class="text-base font-extrabold text-slate-800"></h4>
                                     
                                     <p id="preview-client-phone-row" class="text-xs text-slate-500 font-medium mt-1 flex items-center gap-1.5">
                                         <i data-lucide="smartphone" class="w-3.5 h-3.5 text-slate-400"></i>
-                                        <span id="preview-client-phone">+91 9988776655</span>
+                                        <span id="preview-client-phone"></span>
                                     </p>
                                 </div>
                                 <div id="preview-client-address-row" class="md:text-right md:border-l md:border-slate-100 md:pl-6 flex flex-col justify-center">
                                     <span class="text-[9px] font-extrabold uppercase tracking-wider text-slate-400 block mb-1">Billing Address</span>
-                                    <p id="preview-client-address" class="text-xs text-slate-500 font-medium whitespace-pre-line leading-relaxed">Kankarbagh Road, Patna</p>
+                                    <p id="preview-client-address" class="text-xs text-slate-500 font-medium whitespace-pre-line leading-relaxed"></p>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Invoice Line Items Table -->
+                        <!-- Invoice Line Items Table inside Canvas -->
                         <div class="flex-1">
                             <div class="overflow-x-auto">
                                 <table class="w-full text-left border-collapse min-w-[500px]">
@@ -372,35 +395,35 @@
                                         <tr class="border-b border-slate-200 text-[10px] font-bold uppercase tracking-wider text-slate-400 bg-slate-50/20">
                                             <th class="py-3 px-2 text-center w-12">#</th>
                                             <th class="py-3 px-2">Description</th>
-                                            <th class="py-3 px-2 text-center w-24">Qty / Unit</th>
+                                            <th class="py-3 px-2 text-center w-28">Qty / Unit</th>
                                             <th class="py-3 px-2 text-right w-28">Price / Unit</th>
                                             <th class="py-3 px-2 text-right w-28">Total Amount</th>
                                         </tr>
                                     </thead>
                                     <tbody id="preview-table-body" class="text-slate-700 text-xs font-medium divide-y divide-slate-100">
-                                        <!-- Dynamic JS Rows render here -->
+                                        <!-- Dynamic JS Rows populated in here -->
                                     </tbody>
                                 </table>
                             </div>
                         </div>
 
-                        <!-- Calculations and Bottom Details -->
+                        <!-- Computations Breakdown -->
                         <div class="space-y-6 pt-6 border-t border-slate-100">
                             <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
                                 
-                                <!-- Left side Notes and Payment Methods -->
+                                <!-- Notes Left Column -->
                                 <div class="md:col-span-7 space-y-4">
                                     <div id="preview-payment-row" class="space-y-1">
                                         <span class="text-[9px] font-extrabold uppercase tracking-wider text-slate-400">Payment Information</span>
-                                        <p id="preview-payment" class="text-xs text-slate-600 font-semibold leading-relaxed">UPI ID: sharmastore@okaxis</p>
+                                        <p id="preview-payment" class="text-xs text-slate-600 font-semibold leading-relaxed"></p>
                                     </div>
                                     <div id="preview-notes-row" class="space-y-1">
                                         <span class="text-[9px] font-extrabold uppercase tracking-wider text-slate-400">Notes & Terms</span>
-                                        <p id="preview-notes" class="text-xs text-slate-500 font-medium whitespace-pre-line leading-relaxed">Thank you for your business!</p>
+                                        <p id="preview-notes" class="text-xs text-slate-500 font-medium whitespace-pre-line leading-relaxed"></p>
                                     </div>
                                 </div>
 
-                                <!-- Right side absolute breakdowns -->
+                                <!-- Totals Right Column -->
                                 <div class="md:col-span-5 bg-slate-50/70 border border-slate-100 rounded-xl p-4 space-y-2">
                                     <div class="flex justify-between items-center text-xs text-slate-500">
                                         <span>Sub-Total</span>
@@ -422,10 +445,10 @@
 
                             </div>
 
-                            <!-- Footer stamp branding (Clean & Elegant) -->
+                            <!-- Footer Ribbon with Signature Marker -->
                             <div class="flex items-center justify-between border-t border-slate-100 pt-5 text-[10px] text-slate-400 font-semibold">
                                 <span>Powered by Clientbill</span>
-                                <span>Authorized Signature / Stamp</span>
+                                <span>Authorized Signature</span>
                             </div>
 
                         </div>
@@ -439,127 +462,158 @@
 
     </main>
 
-    <!-- Interactive Custom Toast Notification Popups (Replaces raw native Alert boxes) -->
+    <!-- Custom Animated Dynamic Toast Popups -->
     <div id="toast" class="no-print fixed bottom-6 right-6 bg-slate-900 text-white text-xs px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 transform translate-y-24 opacity-0 transition duration-300 pointer-events-none z-50">
         <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
         <span id="toast-message" class="font-medium">Success!</span>
     </div>
 
-    <!-- Script Handling Entire State Management & Dynamic Formatting -->
+    <!-- State, Serialization & API Script -->
     <script>
-        // Core Form State
+        // Pristine Clean slate state structure - strictly zero mock data strings!
         let state = {
-            shopName: "Sharma General Store",
-            shopEmail: "contact@sharmastore.com",
-            shopPhone: "+91 9876543210",
-            shopAddress: "Main Market, Patna, Bihar, 800001",
-            invoiceNum: "CB-2026-101",
-            clientName: "Ramesh Kumar",
-            clientPhone: "+91 9988776655",
-            clientAddress: "Road No 4, Kankarbagh, Patna, 800020",
-            date: "2026-07-18",
-            dueDate: "2026-07-25",
+            shopName: "",
+            shopEmail: "",
+            shopPhone: "",
+            shopAddress: "",
+            invoiceNum: "",
+            clientName: "",
+            clientPhone: "",
+            clientAddress: "",
+            date: "",
+            dueDate: "",
             currencySymbol: "₹",
-            discount: 5,
-            paymentInfo: "UPI ID: sharmastore@okaxis",
-            notes: "Goods once sold will not be taken back.\nThank you for shopping with us!",
-            items: [
-                { id: 1, desc: "Premium Basmati Rice", qty: 10, unit: "Kg", price: 110 },
-                { id: 2, desc: "Refined Sugar", qty: 5, unit: "Kg", price: 44 },
-                { id: 3, desc: "Pure Mustard Oil", qty: 2, unit: "Ltr", price: 180 }
-            ]
+            discount: 0,
+            paymentInfo: "",
+            notes: "",
+            items: [] // Empty line item rows
         };
 
-        // Track shared status
         let isSharedMode = false;
 
         window.addEventListener('DOMContentLoaded', () => {
-            // Check for direct share url payload
             detectAndLoadSharedInvoice();
             lucide.createIcons();
         });
 
-        // Parse state parameters directly from dynamic link
+        // Parse query state from sharing link parameters
         function detectAndLoadSharedInvoice() {
             const params = new URLSearchParams(window.location.search);
-            const rawData = params.get('data');
+            const rawBill = params.get('bill');
 
-            if (rawData) {
+            if (rawBill) {
                 try {
-                    // Safe URL-safe Base64 decode 
-                    const decoded = decodeURIComponent(escape(atob(decodeURIComponent(rawData))));
+                    // Safe UTF-8 Base64 decoding mapping
+                    const decoded = decodeURIComponent(escape(atob(decodeURIComponent(rawBill))));
                     const parsedState = JSON.parse(decoded);
                     if (parsedState && typeof parsedState === 'object') {
                         state = parsedState;
                         isSharedMode = true;
                         
-                        // Switch interface into beautiful read-only presentation sheet
                         enterSharedUIMode();
                     }
                 } catch (e) {
-                    console.error("Payload corruption detected. Initializing standard mode.", e);
+                    console.error("Payload decoding error. Loading clean workspace instead.", e);
                     showToast("Could not parse shared invoice data.");
-                    loadFromLocalStorage();
+                    loadInitialEmptyState();
                 }
             } else {
-                loadFromLocalStorage();
+                loadInitialEmptyState();
             }
 
-            // Sync values to builder fields and do full system render
             syncFormFields();
             recalculateAndRender();
         }
 
-        // Configure UI panels into Read-Only representation Mode
+        // Setup clean empty initialization state
+        function loadInitialEmptyState() {
+            const saved = localStorage.getItem('clientbill_clean_state_v4');
+            if (saved) {
+                try {
+                    state = JSON.parse(saved);
+                    // Ensure we always have at least one clean item row ready for writing
+                    if (!state.items || state.items.length === 0) {
+                        state.items = [{ id: 1, desc: "", qty: "", unit: "Pcs", price: "" }];
+                    }
+                    return;
+                } catch (e) {
+                    console.error("Failed to parse localized storage cache.", e);
+                }
+            }
+            state = {
+                shopName: "",
+                shopEmail: "",
+                shopPhone: "",
+                shopAddress: "",
+                invoiceNum: "",
+                clientName: "",
+                clientPhone: "",
+                clientAddress: "",
+                date: "",
+                dueDate: "",
+                currencySymbol: "₹",
+                discount: 0,
+                paymentInfo: "",
+                notes: "",
+                items: [{ id: 1, desc: "", qty: "", unit: "Pcs", price: "" }] // Instantiates exactly one empty row upon load
+            };
+        }
+
+        // Configure workspace layout to clean Shared Read-Only view
         function enterSharedUIMode() {
             document.getElementById('shared-banner').classList.remove('hidden');
             document.getElementById('editor-column').classList.add('hidden');
-            document.getElementById('header-share-btn').classList.add('hidden');
+            document.getElementById('btn-clear').classList.add('hidden');
+            document.getElementById('btn-quick-reset').classList.add('hidden');
+            document.getElementById('btn-share').classList.add('hidden');
             
-            // Expand preview area to take center stage elegantly
+            // Re-allocate layout column width to take up full screens
             const previewCol = document.getElementById('preview-column');
             previewCol.className = "lg:col-span-12 flex flex-col items-center w-full";
         }
 
-        // Clean query state and return back to original designer mode
+        // Return user to builder slate
         function exitSharedMode() {
             window.history.replaceState({}, document.title, window.location.pathname);
             isSharedMode = false;
+            
             document.getElementById('shared-banner').classList.add('hidden');
             document.getElementById('editor-column').classList.remove('hidden');
-            document.getElementById('header-share-btn').classList.remove('hidden');
+            document.getElementById('btn-clear').classList.remove('hidden');
+            document.getElementById('btn-quick-reset').classList.remove('hidden');
+            document.getElementById('btn-share').classList.remove('hidden');
 
             const previewCol = document.getElementById('preview-column');
             previewCol.className = "lg:col-span-7 flex flex-col items-center";
 
-            // Restore defaults
-            resetToSample();
+            // Wipe out client state back to empty editor layout
+            clearAllData();
         }
 
-        // Sync local variables to DOM inputs inside Workspace column
+        // Align loaded state to builder interface panels
         function syncFormFields() {
             if (isSharedMode) return;
 
             document.getElementById('editor-currency').value = state.currencySymbol;
-            document.getElementById('editor-shop-name').value = state.shopName;
-            document.getElementById('editor-shop-phone').value = state.shopPhone;
-            document.getElementById('editor-shop-email').value = state.shopEmail;
-            document.getElementById('editor-shop-address').value = state.shopAddress;
+            document.getElementById('editor-shop-name').value = state.shopName || '';
+            document.getElementById('editor-shop-phone').value = state.shopPhone || '';
+            document.getElementById('editor-shop-email').value = state.shopEmail || '';
+            document.getElementById('editor-shop-address').value = state.shopAddress || '';
 
-            document.getElementById('editor-client-name').value = state.clientName;
-            document.getElementById('editor-client-phone').value = state.clientPhone;
-            document.getElementById('editor-client-address').value = state.clientAddress;
+            document.getElementById('editor-client-name').value = state.clientName || '';
+            document.getElementById('editor-client-phone').value = state.clientPhone || '';
+            document.getElementById('editor-client-address').value = state.clientAddress || '';
 
-            document.getElementById('editor-invoice-num').value = state.invoiceNum;
-            document.getElementById('editor-invoice-date').value = state.date;
-            document.getElementById('editor-invoice-duedate').value = state.dueDate;
+            document.getElementById('editor-invoice-num').value = state.invoiceNum || '';
+            document.getElementById('editor-invoice-date').value = state.date || '';
+            document.getElementById('editor-invoice-duedate').value = state.dueDate || '';
 
-            document.getElementById('editor-discount').value = state.discount;
-            document.getElementById('editor-payment').value = state.paymentInfo;
-            document.getElementById('editor-notes').value = state.notes;
+            document.getElementById('editor-discount').value = state.discount || '';
+            document.getElementById('editor-payment').value = state.paymentInfo || '';
+            document.getElementById('editor-notes').value = state.notes || '';
         }
 
-        // Live calculation loops
+        // Recalculation logic loop
         function recalculateAndRender() {
             saveToLocalStorage();
             renderPreviewTexts();
@@ -570,9 +624,9 @@
             lucide.createIcons();
         }
 
-        // Bind textual elements, hiding empty ones instantly to keep it super clean!
+        // Core text and dynamic elements renderer
         function renderPreviewTexts() {
-            // Shop Details handling
+            // Store details bindings
             bindOrHide('preview-shop-name', state.shopName, 'preview-shop-name');
             bindOrHide('preview-shop-phone', state.shopPhone, 'preview-shop-phone-row');
             bindOrHide('preview-shop-email', state.shopEmail, 'preview-shop-email-row');
@@ -584,7 +638,7 @@
                 document.getElementById('preview-shop-block').classList.remove('hidden');
             }
 
-            // Client details handling
+            // Customer details bindings
             bindOrHide('preview-client-name', state.clientName, 'preview-client-name');
             bindOrHide('preview-client-phone', state.clientPhone, 'preview-client-phone-row');
             bindOrHide('preview-client-address', state.clientAddress, 'preview-client-address-row');
@@ -595,17 +649,17 @@
                 document.getElementById('preview-client-block').classList.remove('hidden');
             }
 
-            // Invoice details metadata
+            // Metadata bindings
             bindOrHide('preview-invoice-num', state.invoiceNum, 'preview-invoice-num-row');
             bindOrHide('preview-date', formatDate(state.date), 'preview-date-row');
             bindOrHide('preview-duedate', formatDate(state.dueDate), 'preview-duedate-row');
 
-            // Bottom Adjustments notes
+            // Bottom elements
             bindOrHide('preview-payment', state.paymentInfo, 'preview-payment-row');
             bindOrHide('preview-notes', state.notes, 'preview-notes-row');
         }
 
-        // Generic field binder that toggles visibility if empty
+        // Toggles display state dynamically to guarantee zero ugly placeholders
         function bindOrHide(elementId, value, wrapperId) {
             const element = document.getElementById(elementId);
             const wrapper = document.getElementById(wrapperId || elementId);
@@ -618,38 +672,44 @@
             }
         }
 
-        // Render dynamic table items inside presentation canvas
+        // Render preview invoice table list
         function renderItemsTable() {
             const tbody = document.getElementById('preview-table-body');
             tbody.innerHTML = '';
             
             let subtotal = 0;
+            let activeItemsCount = 0;
 
-            if (state.items.length === 0) {
-                tbody.innerHTML = `
-                    <tr>
-                        <td colspan="5" class="py-8 text-center text-slate-400 italic bg-slate-50/10">No items on this invoice yet. Add some items using the builder list.</td>
-                    </tr>
-                `;
-            } else {
-                state.items.forEach((item, index) => {
-                    const rowTotal = item.qty * item.price;
+            state.items.forEach((item, index) => {
+                if (item.desc || item.qty || item.price) {
+                    activeItemsCount++;
+                    const qtyVal = parseFloat(item.qty) || 0;
+                    const priceVal = parseFloat(item.price) || 0;
+                    const rowTotal = qtyVal * priceVal;
                     subtotal += rowTotal;
 
                     const tr = document.createElement('tr');
-                    tr.className = "border-b border-slate-100 hover:bg-slate-50/30 transition duration-150";
+                    tr.className = "border-b border-slate-100 hover:bg-slate-50/20 transition duration-150";
                     tr.innerHTML = `
-                        <td class="py-3 px-2 text-center text-slate-400 font-bold">${index + 1}</td>
-                        <td class="py-3 px-2 text-slate-800 font-bold break-words leading-snug">${escapeHTML(item.desc) || 'Untitled Item'}</td>
-                        <td class="py-3 px-2 text-center text-slate-600">${item.qty} <span class="text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-bold">${item.unit}</span></td>
-                        <td class="py-3 px-2 text-right text-slate-600">${state.currencySymbol}${formatDecimal(item.price)}</td>
-                        <td class="py-3 px-2 text-right font-black text-slate-900">${state.currencySymbol}${formatDecimal(rowTotal)}</td>
+                        <td class="py-3.5 px-2 text-center text-slate-400 font-bold">${activeItemsCount}</td>
+                        <td class="py-3.5 px-2 text-slate-800 font-bold break-words leading-snug">${escapeHTML(item.desc) || 'Untitled Item'}</td>
+                        <td class="py-3.5 px-2 text-center text-slate-600">${qtyVal} <span class="text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-bold">${item.unit}</span></td>
+                        <td class="py-3.5 px-2 text-right text-slate-600">${state.currencySymbol}${formatDecimal(priceVal)}</td>
+                        <td class="py-3.5 px-2 text-right font-black text-slate-900">${state.currencySymbol}${formatDecimal(rowTotal)}</td>
                     `;
                     tbody.appendChild(tr);
-                });
+                }
+            });
+
+            if (activeItemsCount === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="py-12 text-center text-slate-400 italic bg-slate-50/10">No items filled on the invoice yet. Fill descriptions inside the builder workspace.</td>
+                    </tr>
+                `;
             }
 
-            // Computations
+            // Calculations
             const discountVal = subtotal * ((parseFloat(state.discount) || 0) / 100);
             const grandTotal = subtotal - discountVal;
 
@@ -666,7 +726,7 @@
             document.getElementById('preview-grandtotal').innerText = `${state.currencySymbol}${formatDecimal(grandTotal)}`;
         }
 
-        // Render input element rows inside builder panel
+        // Render card block editors inside left panel (Solves mobile table responsiveness bugs!)
         function renderEditorItems() {
             const container = document.getElementById('editor-items-container');
             container.innerHTML = '';
@@ -683,12 +743,12 @@
                     </div>
                     <div class="grid grid-cols-12 gap-3">
                         <div class="col-span-12">
-                            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Item Description</label>
-                            <input type="text" value="${escapeHTML(item.desc)}" oninput="updateLineItem(${item.id}, 'desc', this.value)" class="w-full text-sm border border-slate-200 rounded-lg h-10 px-2.5 focus:outline-none focus:ring-1 focus:ring-primary-500 bg-white" placeholder="e.g. Basmati Rice, Sugar">
+                            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Item Name</label>
+                            <input type="text" value="${escapeHTML(item.desc)}" oninput="updateLineItem(${item.id}, 'desc', this.value)" class="w-full text-sm border border-slate-200 rounded-lg h-10 px-2.5 focus:outline-none focus:ring-1 focus:ring-primary-500 bg-white" placeholder="Enter Item Name (e.g., Basmati Rice)">
                         </div>
                         <div class="col-span-6">
-                            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Quantity</label>
-                            <input type="number" min="0" step="any" value="${item.qty}" oninput="updateLineItem(${item.id}, 'qty', this.value)" class="w-full text-sm border border-slate-200 rounded-lg h-10 px-2.5 focus:outline-none focus:ring-1 focus:ring-primary-500 bg-white" placeholder="1">
+                            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Qty</label>
+                            <input type="number" min="0" step="any" value="${item.qty}" oninput="updateLineItem(${item.id}, 'qty', this.value)" class="w-full text-sm border border-slate-200 rounded-lg h-10 px-2.5 focus:outline-none focus:ring-1 focus:ring-primary-500 bg-white" placeholder="Qty">
                         </div>
                         <div class="col-span-6">
                             <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Unit</label>
@@ -704,13 +764,13 @@
                             </select>
                         </div>
                         <div class="col-span-8">
-                            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Price Per Unit (${state.currencySymbol})</label>
-                            <input type="number" min="0" step="any" value="${item.price}" oninput="updateLineItem(${item.id}, 'price', this.value)" class="w-full text-sm border border-slate-200 rounded-lg h-10 px-2.5 focus:outline-none focus:ring-1 focus:ring-primary-500 bg-white" placeholder="0.00">
+                            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Price per Unit (₹)</label>
+                            <input type="number" min="0" step="any" value="${item.price}" oninput="updateLineItem(${item.id}, 'price', this.value)" class="w-full text-sm border border-slate-200 rounded-lg h-10 px-2.5 focus:outline-none focus:ring-1 focus:ring-primary-500 bg-white" placeholder="Price">
                         </div>
                         <div class="col-span-4 flex flex-col justify-end text-right">
                             <span class="text-[9px] font-extrabold text-slate-400 uppercase tracking-widest block mb-1">Total</span>
                             <span class="text-xs font-black text-slate-700 truncate pb-2">
-                                ${state.currencySymbol}${formatDecimal(item.qty * item.price)}
+                                ${state.currencySymbol}${formatDecimal((parseFloat(item.qty) || 0) * (parseFloat(item.price) || 0))}
                             </span>
                         </div>
                     </div>
@@ -719,28 +779,26 @@
             });
         }
 
-        // Add line row item
-        function addLineItem() {
+        // Add line item row
+        function addNewLineItem() {
             const nextId = state.items.length > 0 ? Math.max(...state.items.map(i => i.id)) + 1 : 1;
             state.items.push({
                 id: nextId,
                 desc: "",
-                qty: 1,
+                qty: "",
                 unit: "Pcs",
-                price: 0
+                price: ""
             });
             recalculateAndRender();
-            showToast("New item block added.");
+            showToast("Added new product item row.");
         }
 
-        // Inline property updates
+        // Update inline property state
         function updateLineItem(id, field, value) {
             const target = state.items.find(i => i.id === id);
             if (target) {
-                if (field === 'qty') {
-                    target.qty = parseFloat(value) || 0;
-                } else if (field === 'price') {
-                    target.price = parseFloat(value) || 0;
+                if (field === 'qty' || field === 'price') {
+                    target[field] = value === '' ? '' : value;
                 } else {
                     target[field] = value;
                 }
@@ -748,24 +806,28 @@
             }
         }
 
-        // Delete Row trigger
+        // Delete row block
         function removeLineItem(id) {
             state.items = state.items.filter(item => item.id !== id);
+            // Always preserve at least one empty item row in editor to prevent empty states
+            if (state.items.length === 0) {
+                state.items = [{ id: 1, desc: "", qty: "", unit: "Pcs", price: "" }];
+            }
             recalculateAndRender();
-            showToast("Line item removed.");
+            showToast("Item row deleted.");
         }
 
         // Global property state updater
-        function updateStateField(field, value) {
+        function updateGlobalField(field, value) {
             if (field === 'discount') {
-                state[field] = parseFloat(value) || 0;
+                state[field] = value === '' ? 0 : parseFloat(value);
             } else {
                 state[field] = value;
             }
             recalculateAndRender();
         }
 
-        // Format dates into readable formats 
+        // Formatting utilities for presentation sheet
         function formatDate(dateString) {
             if (!dateString) return '';
             const parts = dateString.split('-');
@@ -778,142 +840,164 @@
             return dateString;
         }
 
-        // Format system currency decimals nicely
         function formatDecimal(val) {
-            return parseFloat(val).toLocaleString('en-IN', {
+            const parsedVal = parseFloat(val);
+            if (isNaN(parsedVal)) return '0.00';
+            return parsedVal.toLocaleString('en-IN', {
                 minimumFractionDigits: 2,
                 maximumFractionDigits: 2
             });
         }
 
-        // Save & Restore localStorage procedures
+        // Save state to local storage
         function saveToLocalStorage() {
-            if (isSharedMode) return; // Never overwrite local storage from viewing shared payloads
-            localStorage.setItem('clientbill_state_v2', JSON.stringify(state));
+            if (isSharedMode) return; // Prevent overwriting merchant's native cache while viewing dynamic shared pages
+            localStorage.setItem('clientbill_clean_state_v4', JSON.stringify(state));
         }
 
-        function loadFromLocalStorage() {
-            const saved = localStorage.getItem('clientbill_state_v2');
-            if (saved) {
-                try {
-                    const parsed = JSON.parse(saved);
-                    if (parsed && typeof parsed === 'object') {
-                        state = parsed;
-                    }
-                } catch (e) {
-                    console.error("Local storage read failure.", e);
-                }
-            }
-        }
-
-        // Clear State back to original system demo state
-        function resetToSample() {
-            localStorage.removeItem('clientbill_state_v2');
+        // Wipe out entire workspace state cleanly (everything, including merchant info)
+        function clearAllData() {
+            localStorage.removeItem('clientbill_clean_state_v4');
             state = {
-                shopName: "Sharma General Store",
-                shopEmail: "contact@sharmastore.com",
-                shopPhone: "+91 9876543210",
-                shopAddress: "Main Market, Patna, Bihar, 800001",
-                invoiceNum: "CB-2026-101",
-                clientName: "Ramesh Kumar",
-                clientPhone: "+91 9988776655",
-                clientAddress: "Road No 4, Kankarbagh, Patna, 800020",
-                date: "2026-07-18",
-                dueDate: "2026-07-25",
+                shopName: "",
+                shopEmail: "",
+                shopPhone: "",
+                shopAddress: "",
+                invoiceNum: "",
+                clientName: "",
+                clientPhone: "",
+                clientAddress: "",
+                date: "",
+                dueDate: "",
                 currencySymbol: "₹",
-                discount: 5,
-                paymentInfo: "UPI ID: sharmastore@okaxis",
-                notes: "Goods once sold will not be taken back.\nThank you for shopping with us!",
-                items: [
-                    { id: 1, desc: "Premium Basmati Rice", qty: 10, unit: "Kg", price: 110 },
-                    { id: 2, desc: "Refined Sugar", qty: 5, unit: "Kg", price: 44 },
-                    { id: 3, desc: "Pure Mustard Oil", qty: 2, unit: "Ltr", price: 180 }
-                ]
+                discount: 0,
+                paymentInfo: "",
+                notes: "",
+                items: [{ id: 1, desc: "", qty: "", unit: "Pcs", price: "" }]
             };
             syncFormFields();
             recalculateAndRender();
-            showToast("Workspace state restored to default.");
+            showToast("Workspace wiped completely.");
         }
 
-        // Serializer for the complete invoice link creation (Safe payload compression + base64)
-        function shareInvoice() {
-            try {
-                const serialized = JSON.stringify(state);
-                // Securely encode standard wide UTF-8 emojis/unicode strings to standard ASCII Base64 format
-                const b64 = btoa(unescape(encodeURIComponent(serialized)));
-                const shareUrl = `${window.location.origin}${window.location.pathname}?data=${encodeURIComponent(b64)}`;
+        // Smart "Quick Reset / New Bill" (CRITICAL FEATURE)
+        // Keeps the Merchant/Shop credentials intact, while scrubbing details unique to the current transaction.
+        function quickResetNewBill() {
+            state.invoiceNum = "";
+            state.clientName = "";
+            state.clientPhone = "";
+            state.clientAddress = "";
+            state.date = "";
+            state.dueDate = "";
+            state.discount = 0;
+            state.items = [{ id: Date.now(), desc: "", qty: "", unit: "Pcs", price: "" }]; // Resets to a single empty item row
 
-                // Attempt Native Web Share API first
-                if (navigator.share) {
-                    navigator.share({
-                        title: `Invoice #${state.invoiceNum || 'Bill'} - ${state.shopName || 'Clientbill'}`,
-                        text: `Here is the digital invoice for ${state.clientName || 'Customer'} from ${state.shopName || 'our shop'}. Total amount is ${state.currencySymbol}${formatDecimal(calculateGrandTotal())}.`,
-                        url: shareUrl
-                    }).then(() => {
-                        showToast("Invoice Shared Successfully!");
-                    }).catch(err => {
-                        // Suppressed AbortErrors (when user cancels standard popup share frame)
-                        if (err.name !== 'AbortError') {
-                            fallbackClipboardCopy(shareUrl);
-                        }
-                    });
-                } else {
-                    fallbackClipboardCopy(shareUrl);
+            // Preserves: state.shopName, state.shopEmail, state.shopPhone, state.shopAddress, state.paymentInfo, state.notes, and state.currencySymbol.
+            
+            syncFormFields();
+            recalculateAndRender();
+            showToast("New bill initialized. Shop credentials preserved!");
+        }
+
+        // Compress and generate short URL using TinyURL API to share on WhatsApp
+        async function shareInvoice() {
+            const shareBtn = document.getElementById('btn-share');
+            const shareBtnText = document.getElementById('share-btn-text');
+
+            try {
+                shareBtn.disabled = true;
+                shareBtnText.innerText = "Generating Link...";
+
+                const serialized = JSON.stringify(state);
+                // Safe base64 conversion mapping with emoji support
+                const b64 = btoa(unescape(encodeURIComponent(serialized)));
+                
+                // Construct standard parameters URI deep link
+                const baseAppUrl = `${window.location.origin}${window.location.pathname}?bill=${encodeURIComponent(b64)}`;
+
+                // Call TinyURL API over fetch
+                const response = await fetch(`https://tinyurl.com/api-create.php?url=${encodeURIComponent(baseAppUrl)}`);
+                
+                if (!response.ok) {
+                    throw new Error("TinyURL endpoint returned bad status.");
                 }
+
+                const shortLink = await response.text();
+                
+                // Formulate professional whatsapp template message
+                const shopNameTag = state.shopName ? state.shopName : "Our Store";
+                const grandTotalVal = calculateGrandTotal();
+                const textMessage = `Hello! Here is your digital bill from ${shopNameTag} (via Clientbill).\nTotal Amount: ${state.currencySymbol}${formatDecimal(grandTotalVal)}\n\nClick to view & print your bill: ${shortLink}`;
+
+                // Try native device share sheets on mobile browsers
+                if (navigator.share) {
+                    await navigator.share({
+                        title: `Invoice #${state.invoiceNum || 'Bill'} - Clientbill`,
+                        text: textMessage
+                    });
+                    showToast("Bill shared successfully!");
+                } else {
+                    // Fallback clipboard copying
+                    await navigator.clipboard.writeText(textMessage);
+                    showShortLinkModal(shortLink, textMessage);
+                }
+
             } catch (err) {
-                console.error("Sharing failed.", err);
-                showToast("Oops, failed to generate shared link.");
+                console.error("Link shortening process failed. Generating standard long link fallback.", err);
+                
+                // Standard long base64 link mapping in case the public API is down or throttled
+                const serialized = JSON.stringify(state);
+                const b64 = btoa(unescape(encodeURIComponent(serialized)));
+                const backupUrl = `${window.location.origin}${window.location.pathname}?bill=${encodeURIComponent(b64)}`;
+                const backupMsg = `Hello! Here is your digital bill.\nTotal Amount: ${state.currencySymbol}${formatDecimal(calculateGrandTotal())}\n\nView Bill: ${backupUrl}`;
+                
+                navigator.clipboard.writeText(backupMsg);
+                showShortLinkModal(backupUrl, backupMsg, true);
+            } finally {
+                shareBtn.disabled = false;
+                shareBtnText.innerText = "Share Bill";
             }
         }
 
+        // Calculate grand total helper
         function calculateGrandTotal() {
             let total = 0;
             state.items.forEach(i => {
-                total += i.qty * i.price;
+                const qtyVal = parseFloat(i.qty) || 0;
+                const priceVal = parseFloat(i.price) || 0;
+                total += qtyVal * priceVal;
             });
             return total - (total * ((parseFloat(state.discount) || 0) / 100));
         }
 
-        // Fallback Copy utility to secure links on local clipboards
-        function fallbackClipboardCopy(text) {
-            const tempInput = document.createElement("input");
-            tempInput.style.position = "absolute";
-            tempInput.style.left = "-9999px";
-            tempInput.value = text;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            
-            try {
-                document.execCommand("copy");
-                // Open visual dialog instead of blocking browser alert box
-                showShareSuccessModal(text);
-            } catch (err) {
-                showToast("Could not copy link automatically.");
-            }
-            
-            document.body.removeChild(tempInput);
-        }
-
-        // Modal styling for shared link feedback
-        function showShareSuccessModal(copiedText) {
+        // Shared short-link pop-up modal (custom modal keeps iframe environments safe from native alert bans)
+        function showShortLinkModal(linkUrl, fullText, isOfflineFallback = false) {
             const overlay = document.createElement('div');
-            overlay.className = "no-print fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fade-in";
+            overlay.className = "no-print fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 z-50";
             
             const modal = document.createElement('div');
-            modal.className = "bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 text-center space-y-4";
+            modal.className = "bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 text-center space-y-4 animate-fade-in";
             modal.innerHTML = `
-                <div class="mx-auto w-12 h-12 bg-indigo-50 text-indigo-600 rounded-full flex items-center justify-center">
+                <div class="mx-auto w-12 h-12 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center">
                     <i data-lucide="check" class="w-6 h-6"></i>
                 </div>
                 <div class="space-y-1">
                     <h4 class="text-base font-black text-slate-900">Bill Link Copied!</h4>
-                    <p class="text-xs text-slate-500">The complete data link has been copied to your clipboard. Send this to your client directly via WhatsApp or Email.</p>
+                    <p class="text-xs text-slate-500">
+                        ${isOfflineFallback 
+                            ? "Standard long link copied to clipboard (Shortener Offline)." 
+                            : "A short WhatsApp-ready digital bill link has been copied successfully!"}
+                    </p>
                 </div>
-                <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 flex items-center justify-between gap-3 text-left">
-                    <span class="text-[11px] font-mono font-semibold text-slate-500 truncate select-all flex-1">${copiedText}</span>
-                    <button onclick="navigator.clipboard.writeText('${copiedText}'); showToast('Copied link again!')" class="text-[10px] text-primary-600 font-bold bg-white px-2 py-1 rounded border border-slate-200 shadow-sm whitespace-nowrap">Copy Again</button>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-left">
+                    <span class="text-[11px] font-mono font-semibold text-slate-600 break-all block select-all">${linkUrl}</span>
                 </div>
-                <button id="close-modal-btn" class="w-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold py-3 rounded-xl transition">Got It, Close</button>
+                <div class="text-left bg-slate-100 p-3 rounded-lg text-xs text-slate-600 whitespace-pre-wrap font-medium">
+                    ${fullText}
+                </div>
+                <button id="close-modal-btn" class="w-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold py-3 rounded-xl transition">
+                    Got It, Paste on WhatsApp
+                </button>
             `;
             
             overlay.appendChild(modal);
@@ -922,10 +1006,11 @@
 
             document.getElementById('close-modal-btn').addEventListener('click', () => {
                 document.body.removeChild(overlay);
+                showToast("Link saved to clipboard!");
             });
         }
 
-        // Interactive dynamic visual toasts
+        // Custom non-blocking toast notifications
         function showToast(message) {
             const toast = document.getElementById('toast');
             const msgSpan = document.getElementById('toast-message');
@@ -939,12 +1024,12 @@
             }, 3000);
         }
 
-        // Standard Safe Print Trigger 
+        // Native Print Trigger
         function triggerPrint() {
             window.print();
         }
 
-        // HTML Sanitizer to prevent markup injection
+        // Prevent markup injection
         function escapeHTML(str) {
             if (!str) return '';
             return str.replace(/[&<>'"]/g, 
@@ -962,3 +1047,4 @@
 </html>
 
 ```
+
