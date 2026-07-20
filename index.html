@@ -769,7 +769,7 @@
                         </div>
                         <div class="col-span-4 flex flex-col justify-end text-right">
                             <span class="text-[9px] font-extrabold text-slate-400 uppercase tracking-widest block mb-1">Total</span>
-                            <span class="text-xs font-black text-slate-700 truncate pb-2">
+                            <span id="editor-row-total-${item.id}" class="text-xs font-black text-slate-700 truncate pb-2">
                                 ${state.currencySymbol}${formatDecimal((parseFloat(item.qty) || 0) * (parseFloat(item.price) || 0))}
                             </span>
                         </div>
@@ -793,7 +793,7 @@
             showToast("Added new product item row.");
         }
 
-        // Update inline property state
+        // Update inline property state (Highly Optimized: avoids focus/keyboard loss on mobile devices)
         function updateLineItem(id, field, value) {
             const target = state.items.find(i => i.id === id);
             if (target) {
@@ -802,7 +802,21 @@
                 } else {
                     target[field] = value;
                 }
-                recalculateAndRender();
+                
+                // Keep local state in localstorage preserved
+                saveToLocalStorage();
+                
+                // Directly update the single targeted row total in the workspace view
+                const rowTotalSpan = document.getElementById(`editor-row-total-${id}`);
+                if (rowTotalSpan) {
+                    const qtyVal = parseFloat(target.qty) || 0;
+                    const priceVal = parseFloat(target.price) || 0;
+                    rowTotalSpan.innerText = `${state.currencySymbol}${formatDecimal(qtyVal * priceVal)}`;
+                }
+                
+                // Refresh and recalculate the preview panel output instantly 
+                renderPreviewTexts();
+                renderItemsTable();
             }
         }
 
@@ -1047,5 +1061,3 @@
 </html>
 
 ```
-
-
